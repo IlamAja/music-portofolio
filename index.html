@@ -106,7 +106,7 @@
       width: 3px;
       background: var(--gold);
       border-radius: 2px;
-      animation: eqBounce 0.9s ease-in-out infinite;
+      animation: eqBounce 1.8s ease-in-out infinite;
     }
 
     .eq-bar:nth-child(1) { height: 5px; animation-delay: 0s; }
@@ -191,7 +191,7 @@
       height: 100%;
       min-height: var(--card-min-h);
       cursor: default;
-      animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: cardEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .poker-slot:nth-child(2) .poker-card { animation-delay: 0.08s; }
@@ -229,7 +229,7 @@
     }
 
     .poker-slot.is-playing .particle {
-      animation: floatSuit 2.6s ease-in-out infinite;
+      animation: floatSuit 4.2s ease-in-out infinite;
     }
 
     .particle:nth-child(1) { left: 8%; bottom: 10%; animation-delay: 0s; }
@@ -238,10 +238,10 @@
     .particle:nth-child(4) { left: 74%; bottom: 8%; animation-delay: 1.9s; }
 
     @keyframes floatSuit {
-      0% { transform: translateY(0) scale(0.75) rotate(-8deg); opacity: 0; }
-      25% { opacity: 0.95; }
-      80% { opacity: 0.75; }
-      100% { transform: translateY(-95px) scale(1.18) rotate(12deg); opacity: 0; }
+      0% { transform: translateY(0) scale(0.9) rotate(-4deg); opacity: 0; }
+      25% { opacity: 0.65; }
+      80% { opacity: 0.5; }
+      100% { transform: translateY(-44px) scale(1.05) rotate(4deg); opacity: 0; }
     }
 
     .poker-face {
@@ -276,6 +276,11 @@
       transition: border-color 0.3s ease;
     }
 
+    .poker-slot:not(.is-playing):hover .poker-face {
+      border-color: rgba(212, 175, 55, 0.42);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.58);
+    }
+
     .poker-slot.is-playing {
       z-index: 10;
       transform: translateY(-8px) scale(1.01);
@@ -283,7 +288,7 @@
 
     .poker-slot.is-playing .poker-face {
       border-color: var(--gold);
-      animation: tablePulse 2.2s ease-in-out infinite;
+      animation: tablePulse 4.5s ease-in-out infinite;
     }
 
     .poker-slot.is-playing .poker-face::after {
@@ -293,15 +298,15 @@
     @keyframes tablePulse {
       0%, 100% {
         box-shadow:
-          0 22px 48px rgba(0, 0, 0, 0.62),
-          0 0 0 2px rgba(212, 175, 55, 0.45),
-          0 0 26px rgba(212, 175, 55, 0.25);
+          0 20px 44px rgba(0, 0, 0, 0.58),
+          0 0 0 1px rgba(212, 175, 55, 0.3),
+          0 0 18px rgba(212, 175, 55, 0.18);
       }
       50% {
         box-shadow:
-          0 26px 56px rgba(0, 0, 0, 0.68),
-          0 0 0 5px rgba(212, 175, 55, 0.22),
-          0 0 42px rgba(212, 175, 55, 0.52);
+          0 22px 46px rgba(0, 0, 0, 0.6),
+          0 0 0 3px rgba(212, 175, 55, 0.2),
+          0 0 28px rgba(212, 175, 55, 0.32);
       }
     }
 
@@ -375,12 +380,12 @@
       height: 6px;
       border-radius: 50%;
       background: #c81e1e;
-      animation: blinkDot 1s ease-in-out infinite;
+      animation: blinkDot 1.8s ease-in-out infinite;
     }
 
     @keyframes blinkDot {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
+      50% { opacity: 0.55; }
     }
 
     .poker-slot.is-playing .play-chip {
@@ -411,13 +416,13 @@
 
     .reveal {
       opacity: 0;
-      transform: translateY(24px) rotate(-1.5deg);
-      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(12px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal.visible {
       opacity: 1;
-      transform: translateY(0) rotate(0deg);
+      transform: translateY(0);
     }
 
     @keyframes fadeUp {
@@ -426,8 +431,25 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .poker-card {
+      html {
+        scroll-behavior: auto;
+      }
+
+      header,
+      .featured-box,
+      .poker-slot,
+      .poker-card,
+      .reveal,
+      .eq-bar,
+      .play-chip-dot,
+      .poker-slot.is-playing .poker-face,
+      .poker-slot.is-playing .particle {
         animation: none;
+        transition: none;
+      }
+
+      .poker-slot.is-playing {
+        transform: none;
       }
     }
 
@@ -514,7 +536,7 @@
     </div>
 
     <div class="section-header">
-      <h2 class="section-title">Heavy Rotation Deck</h2>
+      <h2 class="section-title">Ibarat Kartu Poker</h2>
     </div>
 
     <div class="grid" id="trackGrid">
@@ -704,7 +726,8 @@
   <script>
     const slots = Array.from(document.querySelectorAll(".poker-slot"));
     const featuredIframe = document.getElementById("featuredIframe");
-    const supportsHoverTilt = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const supportsHoverTilt = window.matchMedia("(hover: hover) and (pointer: fine)").matches && !prefersReducedMotion;
 
     let activeSlot = null;
 
@@ -836,9 +859,9 @@
           const rect = slot.getBoundingClientRect();
           const x = e.clientX - rect.left;
           const y = e.clientY - rect.top;
-          const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -4;
-          const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 4;
-          slot.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+          const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -2;
+          const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 2;
+          slot.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
         });
         slot.addEventListener("mouseleave", () => {
           if (!slot.classList.contains("is-playing")) {
