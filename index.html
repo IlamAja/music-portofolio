@@ -3,16 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Music Portfolio</title>
+  <title>My Music Portfolio — Casino Deck</title>
   <style>
     :root {
-      --bg: #0c0e12;
-      --surface: #151820;
-      --surface-hover: #1c202b;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --felt-light: #145338;
+      --felt-mid: #0c3825;
+      --felt-dark: #051b12;
+      --surface: rgba(7, 29, 20, 0.84);
+      --text: #f6f4ec;
+      --muted: #b7cfc3;
       --accent: #1db954;
-      --border: rgba(255, 255, 255, 0.08);
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --border: rgba(212, 175, 55, 0.24);
+      --card-paper: #f7f5ef;
+      --card-ink: #111827;
+      --card-muted: #4b5563;
+      --crimson: #c81e1e;
     }
 
     * {
@@ -21,70 +28,159 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding: 48px 20px;
+      padding: 56px 20px 88px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 50% 18%, rgba(28, 110, 74, 0.72) 0%, var(--felt-mid) 52%, var(--felt-dark) 100%);
+    }
+
+    /* Tekstur kain felt meja kasino + vignette */
+    .casino-felt {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(0, 0, 0, 0.06) 0px,
+          rgba(0, 0, 0, 0.06) 1px,
+          transparent 1px,
+          transparent 5px
+        ),
+        radial-gradient(circle at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
     }
 
     .container {
-      max-width: 920px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
     header {
-      margin-bottom: 40px;
+      margin-bottom: 42px;
+      animation: fadeUp 0.7s ease both;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      background: rgba(29, 185, 84, 0.12);
-      padding: 6px 12px;
+      letter-spacing: 0.08em;
+      color: #f5df8c;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
+    .equalizer {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .eq-bar {
+      width: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      animation: eqBounce 0.9s ease-in-out infinite;
+    }
+
+    .eq-bar:nth-child(1) { height: 5px; animation-delay: 0s; }
+    .eq-bar:nth-child(2) { height: 11px; animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { height: 7px; animation-delay: 0.4s; }
+    .eq-bar:nth-child(4) { height: 10px; animation-delay: 0.1s; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 3px; }
+      50% { height: 12px; }
     }
 
     h1 {
-      font-size: 2.3rem;
+      font-size: clamp(2rem, 5vw, 3rem);
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.04em;
+      background: linear-gradient(120deg, #ffffff 35%, #f3dc8d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .subtitle {
       color: var(--muted);
-      margin-top: 8px;
-      max-width: 580px;
+      margin-top: 10px;
+      max-width: 600px;
+      font-size: 1.02rem;
     }
 
-    .section-title {
-      font-size: 1.15rem;
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.88rem;
       font-weight: 700;
-      margin: 36px 0 16px;
+      cursor: pointer;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 42px 0 18px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
     .featured-box {
       background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 16px 38px rgba(0, 0, 0, 0.38);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeUp 0.8s ease 0.1s both;
+    }
+
+    .featured-box:hover {
+      border-color: rgba(212, 175, 55, 0.55);
     }
 
     .featured-caption {
@@ -93,50 +189,362 @@
       margin-bottom: 14px;
     }
 
+    /* Poker Deck Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+      gap: 24px;
+      perspective: 1400px;
     }
 
-    .track-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+    .poker-slot {
+      position: relative;
+      min-height: 515px;
+      transform-style: preserve-3d;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .poker-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 515px;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: default;
+    }
+
+    .poker-slot.is-flipped .poker-card {
+      transform: rotateY(180deg);
+    }
+
+    /* Particle suit melayang saat kartu di-play */
+    .suit-particles {
+      position: absolute;
+      inset: -14px;
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .poker-slot.is-playing .suit-particles {
+      opacity: 1;
+    }
+
+    .particle {
+      position: absolute;
+      font-size: 1.15rem;
+      font-weight: 900;
+      opacity: 0;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+    }
+
+    .poker-slot.is-playing .particle {
+      animation: floatSuit 2.6s ease-in-out infinite;
+    }
+
+    .particle:nth-child(1) { left: 8%; bottom: 10%; animation-delay: 0s; }
+    .particle:nth-child(2) { left: 88%; bottom: 16%; animation-delay: 0.7s; }
+    .particle:nth-child(3) { left: 22%; bottom: 4%; animation-delay: 1.3s; }
+    .particle:nth-child(4) { left: 74%; bottom: 8%; animation-delay: 1.9s; }
+
+    @keyframes floatSuit {
+      0% { transform: translateY(0) scale(0.75) rotate(-8deg); opacity: 0; }
+      25% { opacity: 0.95; }
+      80% { opacity: 0.75; }
+      100% { transform: translateY(-95px) scale(1.18) rotate(12deg); opacity: 0; }
+    }
+
+    .poker-face,
+    .poker-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 22px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
       padding: 16px;
-      transition: background 0.2s ease, transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: box-shadow 0.35s ease, border-color 0.35s ease;
     }
 
-    .track-card:hover {
-      background: var(--surface-hover);
-      transform: translateY(-2px);
+    /* Classic Poker Face */
+    .poker-face {
+      border: 2px solid rgba(17, 24, 39, 0.16);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.95), transparent 65%),
+        var(--card-paper);
+      color: var(--card-ink);
+    }
+
+    .poker-face::after {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border-radius: 15px;
+      border: 1px solid rgba(17, 24, 39, 0.16);
+      pointer-events: none;
+      transition: border-color 0.3s ease;
+    }
+
+    /* State ketika kartu sedang di-play */
+    .poker-slot.is-playing {
+      z-index: 10;
+      transform: translateY(-10px) scale(1.015);
+    }
+
+    .poker-slot.is-playing .poker-face {
+      border-color: var(--gold);
+      animation: tablePulse 2.2s ease-in-out infinite;
+    }
+
+    .poker-slot.is-playing .poker-face::after {
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+
+    @keyframes tablePulse {
+      0%, 100% {
+        box-shadow:
+          0 22px 48px rgba(0, 0, 0, 0.62),
+          0 0 0 2px rgba(212, 175, 55, 0.45),
+          0 0 26px rgba(212, 175, 55, 0.25);
+      }
+      50% {
+        box-shadow:
+          0 26px 56px rgba(0, 0, 0, 0.68),
+          0 0 0 5px rgba(212, 175, 55, 0.22),
+          0 0 42px rgba(212, 175, 55, 0.52);
+      }
+    }
+
+    .corner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 2;
+      font-weight: 800;
+      user-select: none;
+    }
+
+    .corner-bottom {
+      transform: rotate(180deg);
+      padding-top: 8px;
+    }
+
+    .rank-suit {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      font-size: 1.08rem;
+    }
+
+    .suit-red {
+      color: var(--crimson);
+    }
+
+    .suit-black {
+      color: var(--card-ink);
     }
 
     .vibe-tag {
       display: inline-block;
       font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      border: 1px solid var(--border);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #0f5132;
+      background: rgba(29, 185, 84, 0.16);
+      border: 1px solid rgba(15, 81, 50, 0.25);
       padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      transition: all 0.3s ease;
     }
 
-    .note {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 10px;
+    .play-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #5c4200;
+      background: linear-gradient(135deg, #f8e59a, #d4af37);
+      border: 1px solid rgba(92, 66, 0, 0.28);
+      padding: 3px 9px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .play-chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #c81e1e;
+      animation: blinkDot 1s ease-in-out infinite;
+    }
+
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .poker-slot.is-playing .play-chip {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .card-body {
+      position: relative;
+      z-index: 2;
+      margin: 10px 0;
     }
 
     iframe {
       border-radius: 12px;
       display: block;
+      width: 100%;
+    }
+
+    /* Classic Poker Card Back */
+    .poker-back {
+      transform: rotateY(180deg);
+      background: var(--card-paper);
+      border: 2px solid rgba(17, 24, 39, 0.16);
+      padding: 12px;
+      display: flex;
+      align-items: stretch;
+      justify-content: stretch;
+      cursor: pointer;
+    }
+
+    .back-pattern {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      border: 3px solid #7f1d1d;
+      background-color: #8b1e24;
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.16) 0px,
+          rgba(255, 255, 255, 0.16) 2px,
+          transparent 2px,
+          transparent 14px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.16) 0px,
+          rgba(255, 255, 255, 0.16) 2px,
+          transparent 2px,
+          transparent 14px
+        ),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.12) 0%, transparent 65%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .back-pattern::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      pointer-events: none;
+    }
+
+    .back-pattern::after {
+      content: "❖";
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: #8b1e24;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 0 0 4px #8b1e24,
+        0 0 0 6px rgba(255, 255, 255, 0.55);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 1.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) rotate(-2deg);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) rotate(0deg);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .vinyl-widget {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      padding: 8px 14px 8px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      z-index: 20;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .vinyl-widget:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .vinyl-disc {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #d4af37 0 5px, #051b12 6px 8px, #1d2b24 9px 100%);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      animation: spin 4s linear infinite;
+    }
+
+    .vinyl-disc.paused {
+      animation-play-state: paused;
+    }
+
+    .vinyl-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     footer {
-      margin-top: 56px;
-      padding-top: 20px;
+      margin-top: 64px;
+      padding-top: 22px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
@@ -144,34 +552,45 @@
       flex-wrap: wrap;
       gap: 12px;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.88rem;
     }
 
     footer a {
-      color: var(--accent);
+      color: #f5df8c;
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
+  <div class="casino-felt"></div>
+
   <div class="container">
     <header>
-      <div class="badge"><span class="dot"></span> KIBLAT MUSIK DARI GW</div>
+      <div class="badge">
+        <span class="equalizer" aria-hidden="true">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </span>
+        KIBLAT MUSIK DARI GW
+      </div>
       <h1>Music I Listen To</h1>
       <p class="subtitle">
         Gw suka musik tapi musik gasuka gw, gw ga ngerti fashion tapi fashion yang ngerti gw.
       </p>
     </header>
 
-    <!-- BAGIAN 1: SPOTLIGHT / PLAYLIST UTAMA -->
-    <h2 class="section-title">Featured Rotation</h2>
+    <div class="section-header">
+      <h2 class="section-title">Featured Rotation</h2>
+    </div>
     <div class="featured-box">
       <p class="featured-caption">
         Putar langsung preview-nya di bawah atau buka di Spotify buat dengerin full.
       </p>
-      <!-- Ganti src di bawah dengan link Embed Spotify kamu -->
       <iframe
+        id="featuredIframe"
         src="https://open.spotify.com/embed/playlist/1LrhVWPLPDe7tc3p1Dk6PX?utm_source=generator&si=dc01a7a20f7b4837"
         width="100%"
         height="152"
@@ -181,38 +600,418 @@
       </iframe>
     </div>
 
-    <!-- BAGIAN 2: KOLEKSI LAGU PER MOOD / VIBE -->
-    <h2 class="section-title">Heavy Rotation</h2>
-    <div class="grid">
-      <div class="track-card">
-        <span class="vibe-tag">Paling Kacau</span>
-        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1uvyZBs4IZYRebHIB1747m?utm_source=generator&si=de2e6ad265e24d9f" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-        <p class="note">Hidupless</p>
+    <div class="section-header">
+      <h2 class="section-title">Heavy Rotation Deck</h2>
+      <button class="btn-secondary" id="flipAllBtn" type="button">Flip Deck</button>
+    </div>
+
+    <div class="grid" id="trackGrid">
+      <!-- KING OF SPADES -->
+      <div class="poker-slot is-flipped reveal">
+        <div class="suit-particles suit-black" aria-hidden="true">
+          <span class="particle">♠</span>
+          <span class="particle">♠</span>
+          <span class="particle">♠</span>
+          <span class="particle">♠</span>
+        </div>
+        <div class="poker-card">
+          <div class="poker-face">
+            <div class="corner">
+              <span class="rank-suit suit-black"><span>K</span><span>♠</span></span>
+              <span class="vibe-tag">Paling Kacau</span>
+              <span class="play-chip"><span class="play-chip-dot"></span>On Play</span>
+            </div>
+            <div class="card-body">
+              <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/track/1uvyZBs4IZYRebHIB1747m?utm_source=generator&si=de2e6ad265e24d9f" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <div class="corner corner-bottom">
+              <span class="rank-suit suit-black"><span>K</span><span>♠</span></span>
+            </div>
+          </div>
+          <div class="poker-back" onclick="toggleSlot(this)">
+            <div class="back-pattern"></div>
+          </div>
+        </div>
       </div>
 
-      <div class="track-card">
-        <span class="vibe-tag">Paling Anjai</span>
-        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/0QnONzv3TvHAWk294h6DaQ?utm_source=generator&si=6e551d94a7db45f7" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-        <p class="note">Enak pokoknya</p>
+      <!-- QUEEN OF HEARTS -->
+      <div class="poker-slot is-flipped reveal">
+        <div class="suit-particles suit-red" aria-hidden="true">
+          <span class="particle">♥</span>
+          <span class="particle">♥</span>
+          <span class="particle">♥</span>
+          <span class="particle">♥</span>
+        </div>
+        <div class="poker-card">
+          <div class="poker-face">
+            <div class="corner">
+              <span class="rank-suit suit-red"><span>Q</span><span>♥</span></span>
+              <span class="vibe-tag">Paling Anjai</span>
+              <span class="play-chip"><span class="play-chip-dot"></span>On Play</span>
+            </div>
+            <div class="card-body">
+              <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/track/0QnONzv3TvHAWk294h6DaQ?utm_source=generator&si=6e551d94a7db45f7" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <div class="corner corner-bottom">
+              <span class="rank-suit suit-red"><span>Q</span><span>♥</span></span>
+            </div>
+          </div>
+          <div class="poker-back" onclick="toggleSlot(this)">
+            <div class="back-pattern"></div>
+          </div>
+        </div>
       </div>
 
-      <div class="track-card">
-        <span class="vibe-tag">Paling Pam</span>
-<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2XeLLpvQvBhka0vMOoiRLP?utm_source=generator&si=ffa66c4a2b164101" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>        <p class="note">Jurus Pamungkas dari gw</p>
+      <!-- JACK OF DIAMONDS -->
+      <div class="poker-slot is-flipped reveal">
+        <div class="suit-particles suit-red" aria-hidden="true">
+          <span class="particle">♦</span>
+          <span class="particle">♦</span>
+          <span class="particle">♦</span>
+          <span class="particle">♦</span>
+        </div>
+        <div class="poker-card">
+          <div class="poker-face">
+            <div class="corner">
+              <span class="rank-suit suit-red"><span>J</span><span>♦</span></span>
+              <span class="vibe-tag">Paling Pam</span>
+              <span class="play-chip"><span class="play-chip-dot"></span>On Play</span>
+            </div>
+            <div class="card-body">
+              <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/track/2XeLLpvQvBhka0vMOoiRLP?utm_source=generator&si=ffa66c4a2b164101" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <div class="corner corner-bottom">
+              <span class="rank-suit suit-red"><span>J</span><span>♦</span></span>
+            </div>
+          </div>
+          <div class="poker-back" onclick="toggleSlot(this)">
+            <div class="back-pattern"></div>
+          </div>
+        </div>
       </div>
 
-      <div class="track-card">
-        <span class="vibe-tag">Paling Monyet</span>
-        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2x8evxqUlF0eRabbW2JBJd?utm_source=generator&si=14869eb0f0cf4a4c" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-        <p class="note">Intinya dengerin aje</p>
+      <!-- ACE OF CLUBS -->
+      <div class="poker-slot is-flipped reveal">
+        <div class="suit-particles suit-black" aria-hidden="true">
+          <span class="particle">♣</span>
+          <span class="particle">♣</span>
+          <span class="particle">♣</span>
+          <span class="particle">♣</span>
+        </div>
+        <div class="poker-card">
+          <div class="poker-face">
+            <div class="corner">
+              <span class="rank-suit suit-black"><span>A</span><span>♣</span></span>
+              <span class="vibe-tag">Paling Monyet</span>
+              <span class="play-chip"><span class="play-chip-dot"></span>On Play</span>
+            </div>
+            <div class="card-body">
+              <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/track/2x8evxqUlF0eRabbW2JBJd?utm_source=generator&si=14869eb0f0cf4a4c" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <div class="corner corner-bottom">
+              <span class="rank-suit suit-black"><span>A</span><span>♣</span></span>
+            </div>
+          </div>
+          <div class="poker-back" onclick="toggleSlot(this)">
+            <div class="back-pattern"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 OF SPADES -->
+      <div class="poker-slot is-flipped reveal">
+        <div class="suit-particles suit-black" aria-hidden="true">
+          <span class="particle">♠</span>
+          <span class="particle">♠</span>
+          <span class="particle">♠</span>
+          <span class="particle">♠</span>
+        </div>
+        <div class="poker-card">
+          <div class="poker-face">
+            <div class="corner">
+              <span class="rank-suit suit-black"><span>10</span><span>♠</span></span>
+              <span class="vibe-tag">Paling Slow</span>
+              <span class="play-chip"><span class="play-chip-dot"></span>On Play</span>
+            </div>
+            <div class="card-body">
+              <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/6zC0mpGYwbNTpk9SKwh08f?utm_source=generator&si=7595200d22324b24" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <div class="corner corner-bottom">
+              <span class="rank-suit suit-black"><span>10</span><span>♠</span></span>
+            </div>
+          </div>
+          <div class="poker-back" onclick="toggleSlot(this)">
+            <div class="back-pattern"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 OF HEARTS -->
+      <div class="poker-slot is-flipped reveal">
+        <div class="suit-particles suit-red" aria-hidden="true">
+          <span class="particle">♥</span>
+          <span class="particle">♥</span>
+          <span class="particle">♥</span>
+          <span class="particle">♥</span>
+        </div>
+        <div class="poker-card">
+          <div class="poker-face">
+            <div class="corner">
+              <span class="rank-suit suit-red"><span>9</span><span>♥</span></span>
+              <span class="vibe-tag">Paling Gaw</span>
+              <span class="play-chip"><span class="play-chip-dot"></span>On Play</span>
+            </div>
+            <div class="card-body">
+              <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/4U45aEWtQhrm8A5mxPaFZ7?utm_source=generator&si=5de982183b5144a3" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <div class="corner corner-bottom">
+              <span class="rank-suit suit-red"><span>9</span><span>♥</span></span>
+            </div>
+          </div>
+          <div class="poker-back" onclick="toggleSlot(this)">
+            <div class="back-pattern"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 OF DIAMONDS -->
+      <div class="poker-slot is-flipped reveal">
+        <div class="suit-particles suit-red" aria-hidden="true">
+          <span class="particle">♦</span>
+          <span class="particle">♦</span>
+          <span class="particle">♦</span>
+          <span class="particle">♦</span>
+        </div>
+        <div class="poker-card">
+          <div class="poker-face">
+            <div class="corner">
+              <span class="rank-suit suit-red"><span>8</span><span>♦</span></span>
+              <span class="vibe-tag">Paling Kangen</span>
+              <span class="play-chip"><span class="play-chip-dot"></span>On Play</span>
+            </div>
+            <div class="card-body">
+              <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3ZyMRe0jlSqffPBMeHUZFX?utm_source=generator&si=da6927d8a2144db6" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <div class="corner corner-bottom">
+              <span class="rank-suit suit-red"><span>8</span><span>♦</span></span>
+            </div>
+          </div>
+          <div class="poker-back" onclick="toggleSlot(this)">
+            <div class="back-pattern"></div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <footer>
+    <footer class="reveal">
       <span>Dibuat dari hati gw, tapi hati gw lagi sakit</span>
-      <!-- Ganti href dengan link profil Spotify kamu -->
       <a href="https://open.spotify.com/user/bnsovb82mn9bps1pslrj3ijj9?si=63569f8fb50c419e" target="_blank" rel="noopener noreferrer">Follow on Spotify →</a>
     </footer>
   </div>
+
+  <div class="vinyl-widget" id="vinylWidget" title="Klik buat jeda/putar animasi">
+    <div class="vinyl-disc" id="vinylDisc"></div>
+    <span class="vinyl-label" id="vinylLabel">On Spin</span>
+  </div>
+
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+  <script>
+    const slots = Array.from(document.querySelectorAll(".poker-slot"));
+    const featuredIframe = document.getElementById("featuredIframe");
+    const flipAllBtn = document.getElementById("flipAllBtn");
+    const vinylWidget = document.getElementById("vinylWidget");
+    const vinylDisc = document.getElementById("vinylDisc");
+    const vinylLabel = document.getElementById("vinylLabel");
+    let allFlipped = true;
+    let spinning = true;
+    let activeSlot = null;
+
+    const spotifyControllers = new Map();
+    const iframeOriginalSrc = new WeakMap();
+
+    document.querySelectorAll("iframe").forEach((frame) => {
+      iframeOriginalSrc.set(frame, frame.getAttribute("src"));
+    });
+
+    function syncFlipButtonLabel() {
+      const flippedCount = slots.filter((s) => s.classList.contains("is-flipped")).length;
+      allFlipped = flippedCount === slots.length;
+      flipAllBtn.textContent = allFlipped ? "Show Faces" : "Flip Deck";
+    }
+
+    function stopIframePlayback(iframe, useReloadFallback = true) {
+      if (!iframe) return;
+      const controller = spotifyControllers.get(iframe);
+      if (controller && typeof controller.pause === "function") {
+        try {
+          controller.pause();
+          return;
+        } catch (_) {
+          // fallback di bawah
+        }
+      }
+      if (useReloadFallback) {
+        const src = iframeOriginalSrc.get(iframe);
+        if (src) {
+          iframe.setAttribute("src", "about:blank");
+          requestAnimationFrame(() => iframe.setAttribute("src", src));
+        }
+      }
+    }
+
+    function stopOtherPlayers(exceptIframe = null) {
+      if (featuredIframe && featuredIframe !== exceptIframe) {
+        stopIframePlayback(featuredIframe, false);
+      }
+      slots.forEach((slot) => {
+        const frame = slot.querySelector("iframe");
+        if (frame && frame !== exceptIframe) {
+          stopIframePlayback(frame, true);
+        }
+      });
+    }
+
+    function setActivePlayingCard(targetSlot) {
+      activeSlot = targetSlot || null;
+      slots.forEach((slot) => {
+        const isTarget = slot === activeSlot;
+        slot.classList.toggle("is-playing", isTarget);
+        if (!isTarget) slot.style.transform = "";
+      });
+      if (activeSlot) {
+        spinning = true;
+        vinylDisc.classList.remove("paused");
+        vinylLabel.textContent = "Now Playing";
+      } else {
+        vinylLabel.textContent = spinning ? "On Spin" : "Paused";
+      }
+    }
+
+    // Integrasi Spotify Embed IFrame API untuk pause resmi antar kartu
+    window.onSpotifyIframeApiReady = (IFrameAPI) => {
+      const allFrames = [
+        ...(featuredIframe ? [featuredIframe] : []),
+        ...slots.map((slot) => slot.querySelector("iframe")).filter(Boolean),
+      ];
+
+      allFrames.forEach((frame) => {
+        const src = frame.getAttribute("src") || "";
+        const match = src.match(/embed\/(track|playlist|album|episode)\/([a-zA-Z0-9]+)/);
+        if (!match) return;
+
+        const uri = `spotify:${match[1]}:${match[2]}`;
+        IFrameAPI.createController(frame, { uri, width: "100%", height: frame.height || 352 }, (controller) => {
+          spotifyControllers.set(frame, controller);
+          controller.addListener("playback_update", (e) => {
+            const isPaused = e?.data?.isPaused;
+            if (isPaused === false) {
+              stopOtherPlayers(frame);
+              const slot = frame.closest(".poker-slot");
+              if (slot) setActivePlayingCard(slot);
+            }
+          });
+        });
+      });
+    };
+
+    // Fallback deteksi klik iframe saat API belum siap
+    window.addEventListener("blur", () => {
+      setTimeout(() => {
+        const activeEl = document.activeElement;
+        if (activeEl && activeEl.tagName === "IFRAME") {
+          const slot = activeEl.closest(".poker-slot");
+          if (slot && !slot.classList.contains("is-flipped")) {
+            if (activeSlot && activeSlot !== slot) {
+              const prevFrame = activeSlot.querySelector("iframe");
+              stopIframePlayback(prevFrame, true);
+            }
+            if (featuredIframe && activeEl !== featuredIframe) {
+              stopIframePlayback(featuredIframe, false);
+            }
+            setActivePlayingCard(slot);
+          } else if (activeEl === featuredIframe) {
+            stopOtherPlayers(featuredIframe);
+            setActivePlayingCard(null);
+          }
+        }
+      }, 0);
+    });
+
+    const revealEls = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add("visible"), idx * 90);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+
+    window.addEventListener("DOMContentLoaded", () => {
+      slots.forEach((slot, i) => {
+        setTimeout(() => {
+          slot.classList.add("visible");
+          setTimeout(() => {
+            slot.classList.remove("is-flipped");
+            syncFlipButtonLabel();
+          }, 260 + i * 170);
+        }, i * 80);
+      });
+    });
+
+    function toggleSlot(el) {
+      const slot = el.closest(".poker-slot");
+      if (slot) {
+        slot.classList.toggle("is-flipped");
+        if (slot.classList.contains("is-flipped")) {
+          slot.classList.remove("is-playing");
+          stopIframePlayback(slot.querySelector("iframe"), true);
+          if (activeSlot === slot) setActivePlayingCard(null);
+        }
+        syncFlipButtonLabel();
+      }
+    }
+
+    slots.forEach((slot) => {
+      slot.addEventListener("mousemove", (e) => {
+        if (slot.classList.contains("is-flipped") || slot.classList.contains("is-playing")) return;
+        const rect = slot.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -4.5;
+        const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 4.5;
+        slot.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+      });
+      slot.addEventListener("mouseleave", () => {
+        if (!slot.classList.contains("is-playing")) {
+          slot.style.transform = "";
+        }
+      });
+    });
+
+    flipAllBtn.addEventListener("click", () => {
+      const targetFlip = !allFlipped;
+      if (targetFlip) {
+        stopOtherPlayers(null);
+        setActivePlayingCard(null);
+      }
+      slots.forEach((slot, i) => {
+        setTimeout(() => {
+          slot.classList.toggle("is-flipped", targetFlip);
+          syncFlipButtonLabel();
+        }, i * 85);
+      });
+    });
+
+    vinylWidget.addEventListener("click", () => {
+      spinning = !spinning;
+      vinylDisc.classList.toggle("paused", !spinning);
+      const anyPlaying = slots.some((s) => s.classList.contains("is-playing"));
+      vinylLabel.textContent = spinning ? (anyPlaying ? "Now Playing" : "On Spin") : "Paused";
+    });
+  </script>
 </body>
 </html>
