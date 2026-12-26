@@ -431,55 +431,6 @@
       }
     }
 
-    .vinyl-widget {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      padding: 7px 14px 7px 7px;
-      border-radius: 999px;
-      cursor: pointer;
-      z-index: 20;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .vinyl-widget:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-    }
-
-    .vinyl-disc {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: radial-gradient(circle at center, #d4af37 0 5px, #051b12 6px 8px, #1d2b24 9px 100%);
-      border: 2px solid rgba(255, 255, 255, 0.16);
-      animation: spin 4s linear infinite;
-      flex-shrink: 0;
-    }
-
-    .vinyl-disc.paused {
-      animation-play-state: paused;
-    }
-
-    .vinyl-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
     footer {
       margin-top: clamp(44px, 6vw, 68px);
       padding-top: 20px;
@@ -521,11 +472,6 @@
         align-items: flex-start;
       }
 
-      .vinyl-widget {
-        bottom: 12px;
-        right: 12px;
-        padding: 6px 12px 6px 6px;
-      }
     }
   </style>
 </head>
@@ -754,21 +700,12 @@
     </footer>
   </div>
 
-  <div class="vinyl-widget" id="vinylWidget" title="Klik buat jeda/putar animasi">
-    <div class="vinyl-disc" id="vinylDisc"></div>
-    <span class="vinyl-label" id="vinylLabel">On Spin</span>
-  </div>
-
   <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
   <script>
     const slots = Array.from(document.querySelectorAll(".poker-slot"));
     const featuredIframe = document.getElementById("featuredIframe");
-    const vinylWidget = document.getElementById("vinylWidget");
-    const vinylDisc = document.getElementById("vinylDisc");
-    const vinylLabel = document.getElementById("vinylLabel");
     const supportsHoverTilt = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-    let spinning = true;
     let activeSlot = null;
 
     const spotifyControllers = new Map();
@@ -825,13 +762,6 @@
         slot.classList.toggle("is-playing", isTarget);
         if (!isTarget) slot.style.transform = "";
       });
-      if (activeSlot) {
-        spinning = true;
-        vinylDisc.classList.remove("paused");
-        vinylLabel.textContent = "Now Playing";
-      } else {
-        vinylLabel.textContent = spinning ? "On Spin" : "Paused";
-      }
     }
 
     window.onSpotifyIframeApiReady = (IFrameAPI) => {
@@ -918,12 +848,6 @@
       });
     }
 
-    vinylWidget.addEventListener("click", () => {
-      spinning = !spinning;
-      vinylDisc.classList.toggle("paused", !spinning);
-      const anyPlaying = slots.some((s) => s.classList.contains("is-playing"));
-      vinylLabel.textContent = spinning ? (anyPlaying ? "Now Playing" : "On Spin") : "Paused";
-    });
   </script>
 </body>
 </html>
