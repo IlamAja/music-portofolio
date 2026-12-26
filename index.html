@@ -21,7 +21,6 @@
       --card-muted: #4b5563;
       --crimson: #c81e1e;
       --card-min-h: 500px;
-      --embed-h: 352;
     }
 
     * {
@@ -137,26 +136,6 @@
       font-size: clamp(0.92rem, 1.8vw, 1.04rem);
     }
 
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border-radius: 999px;
-      padding: 9px 16px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .btn-secondary:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-    }
-
     .section-header {
       display: flex;
       align-items: center;
@@ -198,13 +177,11 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: clamp(16px, 2.4vw, 24px);
-      perspective: 1400px;
     }
 
     .poker-slot {
       position: relative;
       min-height: var(--card-min-h);
-      transform-style: preserve-3d;
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -213,13 +190,20 @@
       width: 100%;
       height: 100%;
       min-height: var(--card-min-h);
-      transform-style: preserve-3d;
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: default;
+      animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .poker-slot.is-flipped .poker-card {
-      transform: rotateY(180deg);
+    .poker-slot:nth-child(2) .poker-card { animation-delay: 0.08s; }
+    .poker-slot:nth-child(3) .poker-card { animation-delay: 0.16s; }
+    .poker-slot:nth-child(4) .poker-card { animation-delay: 0.24s; }
+    .poker-slot:nth-child(5) .poker-card { animation-delay: 0.32s; }
+    .poker-slot:nth-child(6) .poker-card { animation-delay: 0.4s; }
+    .poker-slot:nth-child(7) .poker-card { animation-delay: 0.48s; }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(24px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     /* Particle suit melayang saat kartu di-play */
@@ -260,12 +244,9 @@
       100% { transform: translateY(-95px) scale(1.18) rotate(12deg); opacity: 0; }
     }
 
-    .poker-face,
-    .poker-back {
+    .poker-face {
       position: absolute;
       inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
       border-radius: 20px;
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
       padding: clamp(12px, 1.8vw, 16px);
@@ -413,7 +394,8 @@
       margin: 8px 0;
       flex: 1;
       display: flex;
-      align-items: center;
+      align-items: stretch;
+      min-height: 0;
     }
 
     iframe {
@@ -423,74 +405,8 @@
     }
 
     .card-body iframe {
-      height: var(--embed-h);
-    }
-
-    /* Classic Poker Card Back */
-    .poker-back {
-      transform: rotateY(180deg);
-      background: var(--card-paper);
-      border: 2px solid rgba(17, 24, 39, 0.16);
-      padding: 11px;
-      display: flex;
-      align-items: stretch;
-      justify-content: stretch;
-      cursor: pointer;
-    }
-
-    .back-pattern {
-      position: relative;
-      width: 100%;
       height: 100%;
-      border-radius: 12px;
-      border: 3px solid #7f1d1d;
-      background-color: #8b1e24;
-      background-image:
-        repeating-linear-gradient(
-          45deg,
-          rgba(255, 255, 255, 0.16) 0px,
-          rgba(255, 255, 255, 0.16) 2px,
-          transparent 2px,
-          transparent 14px
-        ),
-        repeating-linear-gradient(
-          -45deg,
-          rgba(255, 255, 255, 0.16) 0px,
-          rgba(255, 255, 255, 0.16) 2px,
-          transparent 2px,
-          transparent 14px
-        ),
-        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.12) 0%, transparent 65%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .back-pattern::before {
-      content: "";
-      position: absolute;
-      inset: 8px;
-      border-radius: 8px;
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      pointer-events: none;
-    }
-
-    .back-pattern::after {
-      content: "❖";
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: #8b1e24;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      box-shadow:
-        0 0 0 4px #8b1e24,
-        0 0 0 6px rgba(255, 255, 255, 0.55);
-      color: rgba(255, 255, 255, 0.92);
-      font-size: 1.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      min-height: 0;
     }
 
     .reveal {
@@ -507,6 +423,12 @@
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .poker-card {
+        animation: none;
+      }
     }
 
     .vinyl-widget {
@@ -587,8 +509,7 @@
     /* HP / Mobile */
     @media (max-width: 640px) {
       :root {
-        --card-min-h: 440px;
-        --embed-h: 320px;
+        --card-min-h: 480px;
       }
 
       .grid {
@@ -598,17 +519,6 @@
 
       .section-header {
         align-items: flex-start;
-      }
-
-      .btn-secondary {
-        width: 100%;
-        justify-content: center;
-      }
-
-      .back-pattern::after {
-        width: 54px;
-        height: 54px;
-        font-size: 1.55rem;
       }
 
       .vinyl-widget {
@@ -659,12 +569,11 @@
 
     <div class="section-header">
       <h2 class="section-title">Heavy Rotation Deck</h2>
-      <button class="btn-secondary" id="flipAllBtn" type="button">Flip Deck</button>
     </div>
 
     <div class="grid" id="trackGrid">
       <!-- KING OF SPADES -->
-      <div class="poker-slot is-flipped reveal">
+      <div class="poker-slot">
         <div class="suit-particles suit-black" aria-hidden="true">
           <span class="particle">♠</span>
           <span class="particle">♠</span>
@@ -685,14 +594,11 @@
               <span class="rank-suit suit-black"><span>K</span><span>♠</span></span>
             </div>
           </div>
-          <div class="poker-back" onclick="toggleSlot(this)">
-            <div class="back-pattern"></div>
-          </div>
         </div>
       </div>
 
       <!-- QUEEN OF HEARTS -->
-      <div class="poker-slot is-flipped reveal">
+      <div class="poker-slot">
         <div class="suit-particles suit-red" aria-hidden="true">
           <span class="particle">♥</span>
           <span class="particle">♥</span>
@@ -713,14 +619,11 @@
               <span class="rank-suit suit-red"><span>Q</span><span>♥</span></span>
             </div>
           </div>
-          <div class="poker-back" onclick="toggleSlot(this)">
-            <div class="back-pattern"></div>
-          </div>
         </div>
       </div>
 
       <!-- JACK OF DIAMONDS -->
-      <div class="poker-slot is-flipped reveal">
+      <div class="poker-slot">
         <div class="suit-particles suit-red" aria-hidden="true">
           <span class="particle">♦</span>
           <span class="particle">♦</span>
@@ -741,14 +644,11 @@
               <span class="rank-suit suit-red"><span>J</span><span>♦</span></span>
             </div>
           </div>
-          <div class="poker-back" onclick="toggleSlot(this)">
-            <div class="back-pattern"></div>
-          </div>
         </div>
       </div>
 
       <!-- ACE OF CLUBS -->
-      <div class="poker-slot is-flipped reveal">
+      <div class="poker-slot">
         <div class="suit-particles suit-black" aria-hidden="true">
           <span class="particle">♣</span>
           <span class="particle">♣</span>
@@ -769,14 +669,11 @@
               <span class="rank-suit suit-black"><span>A</span><span>♣</span></span>
             </div>
           </div>
-          <div class="poker-back" onclick="toggleSlot(this)">
-            <div class="back-pattern"></div>
-          </div>
         </div>
       </div>
 
       <!-- 10 OF SPADES -->
-      <div class="poker-slot is-flipped reveal">
+      <div class="poker-slot">
         <div class="suit-particles suit-black" aria-hidden="true">
           <span class="particle">♠</span>
           <span class="particle">♠</span>
@@ -797,14 +694,11 @@
               <span class="rank-suit suit-black"><span>10</span><span>♠</span></span>
             </div>
           </div>
-          <div class="poker-back" onclick="toggleSlot(this)">
-            <div class="back-pattern"></div>
-          </div>
         </div>
       </div>
 
       <!-- 9 OF HEARTS -->
-      <div class="poker-slot is-flipped reveal">
+      <div class="poker-slot">
         <div class="suit-particles suit-red" aria-hidden="true">
           <span class="particle">♥</span>
           <span class="particle">♥</span>
@@ -825,14 +719,11 @@
               <span class="rank-suit suit-red"><span>9</span><span>♥</span></span>
             </div>
           </div>
-          <div class="poker-back" onclick="toggleSlot(this)">
-            <div class="back-pattern"></div>
-          </div>
         </div>
       </div>
 
       <!-- 8 OF DIAMONDS -->
-      <div class="poker-slot is-flipped reveal">
+      <div class="poker-slot">
         <div class="suit-particles suit-red" aria-hidden="true">
           <span class="particle">♦</span>
           <span class="particle">♦</span>
@@ -853,9 +744,6 @@
               <span class="rank-suit suit-red"><span>8</span><span>♦</span></span>
             </div>
           </div>
-          <div class="poker-back" onclick="toggleSlot(this)">
-            <div class="back-pattern"></div>
-          </div>
         </div>
       </div>
     </div>
@@ -875,13 +763,11 @@
   <script>
     const slots = Array.from(document.querySelectorAll(".poker-slot"));
     const featuredIframe = document.getElementById("featuredIframe");
-    const flipAllBtn = document.getElementById("flipAllBtn");
     const vinylWidget = document.getElementById("vinylWidget");
     const vinylDisc = document.getElementById("vinylDisc");
     const vinylLabel = document.getElementById("vinylLabel");
     const supportsHoverTilt = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-    let allFlipped = true;
     let spinning = true;
     let activeSlot = null;
 
@@ -892,12 +778,6 @@
     document.querySelectorAll("iframe").forEach((frame) => {
       iframeOriginalSrc.set(frame, frame.getAttribute("src"));
     });
-
-    function syncFlipButtonLabel() {
-      const flippedCount = slots.filter((s) => s.classList.contains("is-flipped")).length;
-      allFlipped = flippedCount === slots.length;
-      flipAllBtn.textContent = allFlipped ? "Show Faces" : "Flip Deck";
-    }
 
     function stopIframePlayback(iframe, useReloadFallback = true) {
       if (!iframe) return;
@@ -966,7 +846,10 @@
         if (!match) return;
 
         const uri = `spotify:${match[1]}:${match[2]}`;
-        const h = frame === featuredIframe ? 152 : (window.innerWidth <= 640 ? 320 : 352);
+        const cardBody = frame.closest(".card-body");
+        const h = frame === featuredIframe
+          ? 152
+          : (cardBody ? Math.round(cardBody.getBoundingClientRect().height) : 352);
         IFrameAPI.createController(frame, { uri, width: "100%", height: h }, (controller) => {
           spotifyControllers.set(frame, controller);
           controller.addListener("playback_update", (e) => {
@@ -986,7 +869,7 @@
         const activeEl = document.activeElement;
         if (activeEl && activeEl.tagName === "IFRAME") {
           const slot = activeEl.closest(".poker-slot");
-          if (slot && !slot.classList.contains("is-flipped")) {
+          if (slot) {
             if (activeSlot && activeSlot !== slot) {
               const prevFrame = activeSlot.querySelector("iframe");
               stopIframePlayback(prevFrame, true);
@@ -1016,35 +899,10 @@
     );
     revealEls.forEach((el) => observer.observe(el));
 
-    window.addEventListener("DOMContentLoaded", () => {
-      slots.forEach((slot, i) => {
-        setTimeout(() => {
-          slot.classList.add("visible");
-          setTimeout(() => {
-            slot.classList.remove("is-flipped");
-            syncFlipButtonLabel();
-          }, 240 + i * 140);
-        }, i * 70);
-      });
-    });
-
-    function toggleSlot(el) {
-      const slot = el.closest(".poker-slot");
-      if (slot) {
-        slot.classList.toggle("is-flipped");
-        if (slot.classList.contains("is-flipped")) {
-          slot.classList.remove("is-playing");
-          stopIframePlayback(slot.querySelector("iframe"), true);
-          if (activeSlot === slot) setActivePlayingCard(null);
-        }
-        syncFlipButtonLabel();
-      }
-    }
-
     if (supportsHoverTilt) {
       slots.forEach((slot) => {
         slot.addEventListener("mousemove", (e) => {
-          if (slot.classList.contains("is-flipped") || slot.classList.contains("is-playing")) return;
+          if (slot.classList.contains("is-playing")) return;
           const rect = slot.getBoundingClientRect();
           const x = e.clientX - rect.left;
           const y = e.clientY - rect.top;
@@ -1059,20 +917,6 @@
         });
       });
     }
-
-    flipAllBtn.addEventListener("click", () => {
-      const targetFlip = !allFlipped;
-      if (targetFlip) {
-        stopOtherPlayers(null);
-        setActivePlayingCard(null);
-      }
-      slots.forEach((slot, i) => {
-        setTimeout(() => {
-          slot.classList.toggle("is-flipped", targetFlip);
-          syncFlipButtonLabel();
-        }, i * 75);
-      });
-    });
 
     vinylWidget.addEventListener("click", () => {
       spinning = !spinning;
