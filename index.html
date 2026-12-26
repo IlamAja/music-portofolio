@@ -20,6 +20,8 @@
       --card-ink: #111827;
       --card-muted: #4b5563;
       --crimson: #c81e1e;
+      --card-min-h: 500px;
+      --embed-h: 352;
     }
 
     * {
@@ -36,7 +38,7 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--text);
       line-height: 1.6;
-      padding: 56px 20px 88px;
+      padding: clamp(28px, 5vw, 56px) clamp(14px, 3vw, 24px) 104px;
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
@@ -69,12 +71,13 @@
     }
 
     .container {
-      max-width: 980px;
+      width: 100%;
+      max-width: 1080px;
       margin: 0 auto;
     }
 
     header {
-      margin-bottom: 42px;
+      margin-bottom: clamp(28px, 4vw, 42px);
       animation: fadeUp 0.7s ease both;
     }
 
@@ -82,7 +85,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.08em;
       color: #f5df8c;
@@ -90,7 +93,7 @@
       border: 1px solid rgba(212, 175, 55, 0.42);
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .equalizer {
@@ -118,9 +121,10 @@
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
+      font-size: clamp(1.9rem, 5vw, 3rem);
       font-weight: 800;
       letter-spacing: -0.04em;
+      line-height: 1.12;
       background: linear-gradient(120deg, #ffffff 35%, #f3dc8d 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -129,8 +133,8 @@
     .subtitle {
       color: var(--muted);
       margin-top: 10px;
-      max-width: 600px;
-      font-size: 1.02rem;
+      max-width: 620px;
+      font-size: clamp(0.92rem, 1.8vw, 1.04rem);
     }
 
     .btn-secondary {
@@ -138,8 +142,8 @@
       align-items: center;
       gap: 8px;
       border-radius: 999px;
-      padding: 10px 18px;
-      font-size: 0.88rem;
+      padding: 9px 16px;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       background: var(--surface);
@@ -158,12 +162,12 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 14px;
-      margin: 42px 0 18px;
+      gap: 12px;
+      margin: clamp(28px, 4vw, 42px) 0 16px;
     }
 
     .section-title {
-      font-size: 1.2rem;
+      font-size: clamp(1.08rem, 2.2vw, 1.25rem);
       font-weight: 700;
       letter-spacing: -0.02em;
     }
@@ -172,8 +176,8 @@
       background: var(--surface);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px;
+      border-radius: 20px;
+      padding: clamp(14px, 2.5vw, 22px);
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 16px 38px rgba(0, 0, 0, 0.38);
       transition: border-color 0.3s ease, box-shadow 0.3s ease;
       animation: fadeUp 0.8s ease 0.1s both;
@@ -184,22 +188,22 @@
     }
 
     .featured-caption {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     /* Poker Deck Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 2.4vw, 24px);
       perspective: 1400px;
     }
 
     .poker-slot {
       position: relative;
-      min-height: 515px;
+      min-height: var(--card-min-h);
       transform-style: preserve-3d;
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -208,7 +212,7 @@
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 515px;
+      min-height: var(--card-min-h);
       transform-style: preserve-3d;
       transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: default;
@@ -221,7 +225,7 @@
     /* Particle suit melayang saat kartu di-play */
     .suit-particles {
       position: absolute;
-      inset: -14px;
+      inset: -12px;
       pointer-events: none;
       z-index: 6;
       opacity: 0;
@@ -262,9 +266,9 @@
       inset: 0;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      border-radius: 22px;
+      border-radius: 20px;
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
-      padding: 16px;
+      padding: clamp(12px, 1.8vw, 16px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -284,17 +288,16 @@
     .poker-face::after {
       content: "";
       position: absolute;
-      inset: 9px;
-      border-radius: 15px;
+      inset: 8px;
+      border-radius: 14px;
       border: 1px solid rgba(17, 24, 39, 0.16);
       pointer-events: none;
       transition: border-color 0.3s ease;
     }
 
-    /* State ketika kartu sedang di-play */
     .poker-slot.is-playing {
       z-index: 10;
-      transform: translateY(-10px) scale(1.015);
+      transform: translateY(-8px) scale(1.01);
     }
 
     .poker-slot.is-playing .poker-face {
@@ -325,7 +328,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
+      min-height: 28px;
       z-index: 2;
       font-weight: 800;
       user-select: none;
@@ -333,15 +337,16 @@
 
     .corner-bottom {
       transform: rotate(180deg);
-      padding-top: 8px;
+      padding-top: 4px;
     }
 
     .rank-suit {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      line-height: 1;
-      font-size: 1.08rem;
+      line-height: 1.05;
+      font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+      flex-shrink: 0;
     }
 
     .suit-red {
@@ -354,33 +359,34 @@
 
     .vibe-tag {
       display: inline-block;
-      font-size: 11px;
+      font-size: clamp(10px, 1.2vw, 11px);
       font-weight: 700;
       letter-spacing: 0.04em;
       color: #0f5132;
       background: rgba(29, 185, 84, 0.16);
       border: 1px solid rgba(15, 81, 50, 0.25);
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      transition: all 0.3s ease;
+      white-space: nowrap;
     }
 
     .play-chip {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: #5c4200;
       background: linear-gradient(135deg, #f8e59a, #d4af37);
       border: 1px solid rgba(92, 66, 0, 0.28);
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
       opacity: 0;
       transform: scale(0.8);
       transition: opacity 0.28s ease, transform 0.28s ease;
+      flex-shrink: 0;
     }
 
     .play-chip-dot {
@@ -404,7 +410,10 @@
     .card-body {
       position: relative;
       z-index: 2;
-      margin: 10px 0;
+      margin: 8px 0;
+      flex: 1;
+      display: flex;
+      align-items: center;
     }
 
     iframe {
@@ -413,12 +422,16 @@
       width: 100%;
     }
 
+    .card-body iframe {
+      height: var(--embed-h);
+    }
+
     /* Classic Poker Card Back */
     .poker-back {
       transform: rotateY(180deg);
       background: var(--card-paper);
       border: 2px solid rgba(17, 24, 39, 0.16);
-      padding: 12px;
+      padding: 11px;
       display: flex;
       align-items: stretch;
       justify-content: stretch;
@@ -465,8 +478,8 @@
 
     .back-pattern::after {
       content: "❖";
-      width: 66px;
-      height: 66px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
       background: #8b1e24;
       border: 2px solid rgba(255, 255, 255, 0.85);
@@ -474,7 +487,7 @@
         0 0 0 4px #8b1e24,
         0 0 0 6px rgba(255, 255, 255, 0.55);
       color: rgba(255, 255, 255, 0.92);
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -482,7 +495,7 @@
 
     .reveal {
       opacity: 0;
-      transform: translateY(28px) rotate(-2deg);
+      transform: translateY(24px) rotate(-1.5deg);
       transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -498,18 +511,19 @@
 
     .vinyl-widget {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
+      bottom: 18px;
+      right: 18px;
       display: flex;
       align-items: center;
       gap: 10px;
       background: var(--surface);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      padding: 8px 14px 8px 8px;
+      padding: 7px 14px 7px 7px;
       border-radius: 999px;
       cursor: pointer;
       z-index: 20;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
@@ -519,12 +533,13 @@
     }
 
     .vinyl-disc {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background: radial-gradient(circle at center, #d4af37 0 5px, #051b12 6px 8px, #1d2b24 9px 100%);
       border: 2px solid rgba(255, 255, 255, 0.16);
       animation: spin 4s linear infinite;
+      flex-shrink: 0;
     }
 
     .vinyl-disc.paused {
@@ -532,9 +547,10 @@
     }
 
     .vinyl-label {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--muted);
+      white-space: nowrap;
     }
 
     @keyframes spin {
@@ -543,8 +559,8 @@
     }
 
     footer {
-      margin-top: 64px;
-      padding-top: 22px;
+      margin-top: clamp(44px, 6vw, 68px);
+      padding-top: 20px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
@@ -552,13 +568,54 @@
       flex-wrap: wrap;
       gap: 12px;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     footer a {
       color: #f5df8c;
       text-decoration: none;
       font-weight: 700;
+    }
+
+    /* Tablet */
+    @media (max-width: 960px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* HP / Mobile */
+    @media (max-width: 640px) {
+      :root {
+        --card-min-h: 440px;
+        --embed-h: 320px;
+      }
+
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+      }
+
+      .section-header {
+        align-items: flex-start;
+      }
+
+      .btn-secondary {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .back-pattern::after {
+        width: 54px;
+        height: 54px;
+        font-size: 1.55rem;
+      }
+
+      .vinyl-widget {
+        bottom: 12px;
+        right: 12px;
+        padding: 6px 12px 6px 6px;
+      }
     }
   </style>
 </head>
@@ -622,7 +679,7 @@
               <span class="play-chip"><span class="play-chip-dot"></span>On Play</span>
             </div>
             <div class="card-body">
-              <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/track/1uvyZBs4IZYRebHIB1747m?utm_source=generator&si=de2e6ad265e24d9f" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+              <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/track/1uvyZBs4IZYRebHIB1747m?utm_source=generator&si=de2e6ad265e24d9f" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
             </div>
             <div class="corner corner-bottom">
               <span class="rank-suit suit-black"><span>K</span><span>♠</span></span>
@@ -650,7 +707,7 @@
               <span class="play-chip"><span class="play-chip-dot"></span>On Play</span>
             </div>
             <div class="card-body">
-              <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/track/0QnONzv3TvHAWk294h6DaQ?utm_source=generator&si=6e551d94a7db45f7" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+              <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/track/0QnONzv3TvHAWk294h6DaQ?utm_source=generator&si=6e551d94a7db45f7" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
             </div>
             <div class="corner corner-bottom">
               <span class="rank-suit suit-red"><span>Q</span><span>♥</span></span>
@@ -678,7 +735,7 @@
               <span class="play-chip"><span class="play-chip-dot"></span>On Play</span>
             </div>
             <div class="card-body">
-              <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/track/2XeLLpvQvBhka0vMOoiRLP?utm_source=generator&si=ffa66c4a2b164101" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+              <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/track/2XeLLpvQvBhka0vMOoiRLP?utm_source=generator&si=ffa66c4a2b164101" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
             </div>
             <div class="corner corner-bottom">
               <span class="rank-suit suit-red"><span>J</span><span>♦</span></span>
@@ -706,7 +763,7 @@
               <span class="play-chip"><span class="play-chip-dot"></span>On Play</span>
             </div>
             <div class="card-body">
-              <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/track/2x8evxqUlF0eRabbW2JBJd?utm_source=generator&si=14869eb0f0cf4a4c" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+              <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/track/2x8evxqUlF0eRabbW2JBJd?utm_source=generator&si=14869eb0f0cf4a4c" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
             </div>
             <div class="corner corner-bottom">
               <span class="rank-suit suit-black"><span>A</span><span>♣</span></span>
@@ -734,7 +791,7 @@
               <span class="play-chip"><span class="play-chip-dot"></span>On Play</span>
             </div>
             <div class="card-body">
-              <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/6zC0mpGYwbNTpk9SKwh08f?utm_source=generator&si=7595200d22324b24" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+              <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/track/6zC0mpGYwbNTpk9SKwh08f?utm_source=generator&si=7595200d22324b24" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
             </div>
             <div class="corner corner-bottom">
               <span class="rank-suit suit-black"><span>10</span><span>♠</span></span>
@@ -762,7 +819,7 @@
               <span class="play-chip"><span class="play-chip-dot"></span>On Play</span>
             </div>
             <div class="card-body">
-              <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/4U45aEWtQhrm8A5mxPaFZ7?utm_source=generator&si=5de982183b5144a3" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+              <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/track/4U45aEWtQhrm8A5mxPaFZ7?utm_source=generator&si=5de982183b5144a3" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
             </div>
             <div class="corner corner-bottom">
               <span class="rank-suit suit-red"><span>9</span><span>♥</span></span>
@@ -790,7 +847,7 @@
               <span class="play-chip"><span class="play-chip-dot"></span>On Play</span>
             </div>
             <div class="card-body">
-              <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3ZyMRe0jlSqffPBMeHUZFX?utm_source=generator&si=da6927d8a2144db6" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+              <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/track/3ZyMRe0jlSqffPBMeHUZFX?utm_source=generator&si=da6927d8a2144db6" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
             </div>
             <div class="corner corner-bottom">
               <span class="rank-suit suit-red"><span>8</span><span>♦</span></span>
@@ -822,12 +879,15 @@
     const vinylWidget = document.getElementById("vinylWidget");
     const vinylDisc = document.getElementById("vinylDisc");
     const vinylLabel = document.getElementById("vinylLabel");
+    const supportsHoverTilt = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
     let allFlipped = true;
     let spinning = true;
     let activeSlot = null;
 
     const spotifyControllers = new Map();
     const iframeOriginalSrc = new WeakMap();
+    const iframeReloadTimers = new WeakMap();
 
     document.querySelectorAll("iframe").forEach((frame) => {
       iframeOriginalSrc.set(frame, frame.getAttribute("src"));
@@ -853,8 +913,15 @@
       if (useReloadFallback) {
         const src = iframeOriginalSrc.get(iframe);
         if (src) {
+          const prevTimer = iframeReloadTimers.get(iframe);
+          if (prevTimer) clearTimeout(prevTimer);
           iframe.setAttribute("src", "about:blank");
-          requestAnimationFrame(() => iframe.setAttribute("src", src));
+          const timer = setTimeout(() => {
+            if (iframe.getAttribute("src") === "about:blank") {
+              iframe.setAttribute("src", src);
+            }
+          }, 40);
+          iframeReloadTimers.set(iframe, timer);
         }
       }
     }
@@ -887,7 +954,6 @@
       }
     }
 
-    // Integrasi Spotify Embed IFrame API untuk pause resmi antar kartu
     window.onSpotifyIframeApiReady = (IFrameAPI) => {
       const allFrames = [
         ...(featuredIframe ? [featuredIframe] : []),
@@ -900,7 +966,8 @@
         if (!match) return;
 
         const uri = `spotify:${match[1]}:${match[2]}`;
-        IFrameAPI.createController(frame, { uri, width: "100%", height: frame.height || 352 }, (controller) => {
+        const h = frame === featuredIframe ? 152 : (window.innerWidth <= 640 ? 320 : 352);
+        IFrameAPI.createController(frame, { uri, width: "100%", height: h }, (controller) => {
           spotifyControllers.set(frame, controller);
           controller.addListener("playback_update", (e) => {
             const isPaused = e?.data?.isPaused;
@@ -914,7 +981,6 @@
       });
     };
 
-    // Fallback deteksi klik iframe saat API belum siap
     window.addEventListener("blur", () => {
       setTimeout(() => {
         const activeEl = document.activeElement;
@@ -942,7 +1008,7 @@
       (entries) => {
         entries.forEach((entry, idx) => {
           if (entry.isIntersecting) {
-            setTimeout(() => entry.target.classList.add("visible"), idx * 90);
+            setTimeout(() => entry.target.classList.add("visible"), idx * 80);
           }
         });
       },
@@ -957,8 +1023,8 @@
           setTimeout(() => {
             slot.classList.remove("is-flipped");
             syncFlipButtonLabel();
-          }, 260 + i * 170);
-        }, i * 80);
+          }, 240 + i * 140);
+        }, i * 70);
       });
     });
 
@@ -975,22 +1041,24 @@
       }
     }
 
-    slots.forEach((slot) => {
-      slot.addEventListener("mousemove", (e) => {
-        if (slot.classList.contains("is-flipped") || slot.classList.contains("is-playing")) return;
-        const rect = slot.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -4.5;
-        const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 4.5;
-        slot.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+    if (supportsHoverTilt) {
+      slots.forEach((slot) => {
+        slot.addEventListener("mousemove", (e) => {
+          if (slot.classList.contains("is-flipped") || slot.classList.contains("is-playing")) return;
+          const rect = slot.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -4;
+          const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 4;
+          slot.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+        });
+        slot.addEventListener("mouseleave", () => {
+          if (!slot.classList.contains("is-playing")) {
+            slot.style.transform = "";
+          }
+        });
       });
-      slot.addEventListener("mouseleave", () => {
-        if (!slot.classList.contains("is-playing")) {
-          slot.style.transform = "";
-        }
-      });
-    });
+    }
 
     flipAllBtn.addEventListener("click", () => {
       const targetFlip = !allFlipped;
@@ -1002,7 +1070,7 @@
         setTimeout(() => {
           slot.classList.toggle("is-flipped", targetFlip);
           syncFlipButtonLabel();
-        }, i * 85);
+        }, i * 75);
       });
     });
 
